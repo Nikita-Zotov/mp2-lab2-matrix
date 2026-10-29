@@ -189,50 +189,12 @@ TEST(TDynamicMatrix, cant_subtract_matrixes_with_not_equal_size)
   ASSERT_ANY_THROW(m - m1);
 }
 
-TEST(TDynamicMatrix, can_multiply_matrix_by_vector)
+TEST(TDynamicMatrix, can_read_matrix)
 {
-  TDynamicMatrix<int> m(2);
-  TDynamicVector<int> v(2);
-  m[0][0] = 1;
-  m[0][1] = 2;
-  m[1][0] = 3;
-  m[1][1] = 4;
-  v[0] = 5;
-  v[1] = 6;
-  TDynamicVector<int> res = m * v;
-  EXPECT_EQ(17, res[0]);
-  EXPECT_EQ(39, res[1]);
+  ADD_FAILURE();
 }
 
-TEST(TDynamicMatrix, cant_multiply_matrix_by_vector_with_not_equal_size)
+TEST(TDynamicMatrix, can_write_matrix)
 {
-  TDynamicMatrix<int> m(2);
-  TDynamicVector<int> v(3);
-  ASSERT_ANY_THROW(m * v);
-}
-
-TEST(TDynamicMatrix, can_multiply_matrices_with_equal_size)
-{
-  TDynamicMatrix<int> m(2);
-  TDynamicMatrix<int> m1(2);
-  m[0][0] = 1;
-  m[0][1] = 2;
-  m[1][0] = 3;
-  m[1][1] = 4;
-  m1[0][0] = 5;
-  m1[0][1] = 6;
-  m1[1][0] = 7;
-  m1[1][1] = 8;
-  TDynamicMatrix<int> res = m * m1;
-  EXPECT_EQ(19, res[0][0]);
-  EXPECT_EQ(22, res[0][1]);
-  EXPECT_EQ(43, res[1][0]);
-  EXPECT_EQ(50, res[1][1]);
-}
-
-TEST(TDynamicMatrix, cant_multiply_matrices_with_not_equal_size)
-{
-  TDynamicMatrix<int> m(2);
-  TDynamicMatrix<int> m1(3);
-  ASSERT_ANY_THROW(m * m1);
+  ADD_FAILURE();
 }
