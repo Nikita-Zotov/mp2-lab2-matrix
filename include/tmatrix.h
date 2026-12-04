@@ -162,8 +162,6 @@ public:
     }
     T operator*(const TDynamicVector& v) noexcept(noexcept(T()))
     {
-        if (sz != v.sz)
-            throw out_of_range("Vectors of different sizes");
         T res = T();
         for (size_t i = 0; i < sz; i++)
             res += pMem[i] * v.pMem[i];
