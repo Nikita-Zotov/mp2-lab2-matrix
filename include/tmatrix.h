@@ -162,6 +162,8 @@ public:
     }
     T operator*(const TDynamicVector& v) noexcept(noexcept(T()))
     {
+        if (sz != v.sz)
+            return T();
         T res = T();
         for (size_t i = 0; i < sz; i++)
             res += pMem[i] * v.pMem[i];

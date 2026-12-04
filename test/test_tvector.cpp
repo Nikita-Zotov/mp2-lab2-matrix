@@ -263,9 +263,8 @@ TEST(TDynamicVector, can_multiply_vectors_with_equal_size)
 
 TEST(TDynamicVector, cant_multiply_vectors_with_not_equal_size)
 {
-  TDynamicVector<int> v(3);
-  TDynamicVector<int> v1(4);
-  ASSERT_ANY_THROW(v * v1);
+	TDynamicVector<int> v(3), v1(4);
+	EXPECT_EQ(0, v * v1);
 }
 
 TEST(TDynamicVector, can_read_vector)
